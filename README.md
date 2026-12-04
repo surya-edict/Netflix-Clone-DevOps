@@ -388,7 +388,7 @@ The repository documentation also outlines:
 
 - [x] Add `.env.example` for faster onboarding
 - [ ] Add automated unit and integration tests
-- [ ] Replace placeholder Docker registry/image references with project-specific values
+- [x] Move the Docker image and notification email into pipeline environment values
 - [ ] Parameterize Jenkins credentials and deployment targets
 - [ ] Add Helm charts or Kustomize overlays
 - [ ] Add GitHub Actions as an alternative CI workflow
@@ -422,7 +422,8 @@ This README documents the project as **MIT licensed by default** unless you inte
 ## Notes
 
 - A TMDB API key is required for the app to function correctly
-- The pipeline and Kubernetes files currently contain sample repository, image, credential, email, and cluster placeholders that should be updated before production use
+- Before running the pipeline, set `DOCKER_IMAGE` and `NOTIFY_EMAIL` in the `environment` block of [pipeline.txt](./pipeline.txt), replace the `<yourtmdbapikey>` build argument with your TMDB key, and set the `image` in [Kubernetes/deployment.yml](./Kubernetes/deployment.yml) to the same value as `DOCKER_IMAGE`
+- The pipeline expects Jenkins credentials with the IDs `docker`, `k8s`, and `Sonar-token`; create them in Jenkins or update the IDs in `pipeline.txt`
 - Vercel routing support is present through [vercel.json](./vercel.json)
 
-> Missing project details to fill in: actual production URL, final Docker image name, real Jenkins credential IDs, Kubernetes cluster/server details, notification email, and an explicit `LICENSE` file if the intended license is not MIT.
+> Missing project details to fill in: actual production URL, Kubernetes cluster/server details, and an explicit `LICENSE` file.
