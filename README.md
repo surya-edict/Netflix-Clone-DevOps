@@ -100,6 +100,7 @@ flowchart LR
 │   ├── deployment.yml
 │   ├── node-service.yaml
 │   └── service.yml
+├── nginx.conf
 ├── public/
 │   └── assets/
 ├── src/
