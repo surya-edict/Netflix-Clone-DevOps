@@ -2,7 +2,8 @@ pipeline{
     agent any
     tools{
         jdk 'jdk17'
-        nodejs 'node16'
+        // Requires a NodeJS tool installation named 'node20' in Jenkins.
+        nodejs 'node20'
     }
     environment {
         SCANNER_HOME=tool 'sonar-scanner'
